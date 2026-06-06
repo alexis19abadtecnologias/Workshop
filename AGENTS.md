@@ -20,7 +20,18 @@ Do not add dependencies or replace the stack unless asked.
 
 ## Skills and Docs
 
-Use relevant installed skills for framework-specific work.
+Project agent skills live in `.agents/skills/`. Installed skills and their sources are tracked in `skills-lock.json` at the repo root.
+
+Before framework-specific work, read the relevant skill's `SKILL.md` under `.agents/skills/<skill-name>/`. Prefer installed skills over general knowledge for Supabase, Next.js, shadcn, testing, and UI work.
+
+Installed skills (see `skills-lock.json` for sources and versions):
+
+- `supabase`, `supabase-postgres-best-practices`, `nextjs-supabase-auth` — auth, migrations, RLS, schema
+- `vercel-react-best-practices`, `nextjs-app-router-patterns` — App Router, RSC, Server Actions
+- `shadcn`, `tailwind-v4-shadcn`, `web-design-guidelines` — UI components and styling
+- `vitest` — unit testing
+
+To add or update skills: `npx skills add <owner/repo@skill> -y --agent cursor` from the repo root. Commit changes under `.agents/skills/` and `skills-lock.json`.
 
 For Next.js-specific uncertainty, prefer the installed docs in `node_modules/next/dist/docs/`.
 
